@@ -21,3 +21,11 @@ spring:
 # 在 banner.txt 中显示项目版本，使用 @project.version@ 从 pom.xml 获取
 project:
   version: @project.version@
+
+# APP 手机号登录使用与灵犀知练相同的阿里云号码认证短信账号，运行值由环境变量注入。
+family-auth:
+  sms:
+    access-key-id: ${ALIYUN_SMS_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_SMS_ACCESS_KEY_SECRET:}
+    sign-name: ${LINGXI_ZHILIAN_SMS_SIGN_NAME:}
+    template-code: ${LINGXI_ZHILIAN_SMS_TEMPLATE_CODE:100001}

@@ -10,4 +10,7 @@ public interface AppAuthService {
     AuthenticationToken register(AppUserRegisterRequest request);
 
     AuthenticationToken login(AppUserLoginRequest request);
+
+    /** 已通过短信平台核验的手机号签发 APP 登录令牌。 */
+    AuthenticationToken loginByVerifiedMobile(String mobile);
 }

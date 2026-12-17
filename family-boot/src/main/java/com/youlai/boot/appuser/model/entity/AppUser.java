@@ -46,11 +46,11 @@ public class AppUser extends BaseEntity {
 
     /** 根据手机号创建一个可登录的 APP 用户。 */
     @JsonIgnore
-    public static AppUser createByMobile(String mobile) {
+    public static AppUser createByMobile(String mobile, String nickname) {
         AppUser user = new AppUser();
         user.mobile = mobile;
         user.username = "wx_" + IdUtil.fastSimpleUUID().substring(0, 8);
-        user.nickname = "微信用户";
+        user.nickname = nickname;
         user.status = 1;
         user.isDeleted = 0;
         return user;

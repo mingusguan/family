@@ -47,6 +47,16 @@ public class AppAuthServiceImpl implements AppAuthService {
         return issueToken(authInfo);
     }
 
+    @Override
+    public AuthenticationToken loginByVerifiedMobile(String mobile) {
+        AppUser user = appUserService.findOrCreateBySmsMobile(mobile);
+        UserAuthInfo authInfo = appUserService.getAuthInfoById(user.getId());
+        if (!Integer.valueOf(1).equals(authInfo.getStatus())) {
+            throw new BusinessException("账号已被禁用");
+        }
+        return issueToken(authInfo);
+    }
+
     private AuthenticationToken issueToken(UserAuthInfo authInfo) {
         SysUserDetails userDetails = new SysUserDetails(authInfo);
         Authentication authentication = UsernamePasswordAuthenticationToken.authenticated(

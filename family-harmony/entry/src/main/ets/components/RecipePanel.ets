@@ -220,7 +220,7 @@ export struct RecipePanel {
         Row() {
           Button('取消')
             .backgroundColor(Color.Transparent)
-            .fontColor($r('app.color.primary_dark'))
+            .fontColor($r('app.color.primary'))
             .onClick(() => {
               this.editing = false;
               this.errorMessage = '';
@@ -332,7 +332,7 @@ export struct RecipePanel {
         Row() {
           Button('返回')
             .backgroundColor(Color.Transparent)
-            .fontColor($r('app.color.primary_dark'))
+            .fontColor($r('app.color.primary'))
             .onClick(() => {
               this.selectedRecipe = undefined;
               this.errorMessage = '';
@@ -341,7 +341,7 @@ export struct RecipePanel {
           if (recipe.editable) {
             Button('编辑')
               .backgroundColor(Color.Transparent)
-              .fontColor($r('app.color.primary_dark'))
+              .fontColor($r('app.color.primary'))
               .onClick(() => {
                 this.startEdit();
               })
@@ -385,9 +385,9 @@ export struct RecipePanel {
           if (recipe.sourcePlatformLabel) {
             Text(recipe.sourcePlatformLabel)
               .fontSize(13)
-              .fontColor($r('app.color.primary_dark'))
+              .fontColor($r('app.color.primary'))
               .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-              .backgroundColor('#E7EFE7')
+              .backgroundColor('#EFF4FF')
               .borderRadius(14)
           }
           if (recipe.visibilityLabel) {
@@ -395,7 +395,7 @@ export struct RecipePanel {
               .fontSize(13)
               .fontColor($r('app.color.text_secondary'))
               .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-              .backgroundColor('#EDF0EB')
+              .backgroundColor('#F2F4F7')
               .borderRadius(14)
           }
         }
@@ -493,7 +493,7 @@ export struct RecipePanel {
           }
           .width('100%')
           .padding(16)
-          .backgroundColor('#FFF7E4')
+          .backgroundColor('#EFF4FF')
           .borderRadius($r('app.float.card_radius'))
         }
 
@@ -573,9 +573,9 @@ export struct RecipePanel {
                     Row({ space: 8 }) {
                       Text(recipe.sourcePlatformLabel || '家庭食谱')
                         .fontSize(13)
-                        .fontColor($r('app.color.primary_dark'))
+                        .fontColor($r('app.color.primary'))
                         .padding({ left: 9, right: 9, top: 4, bottom: 4 })
-                        .backgroundColor('#E7EFE7')
+                        .backgroundColor('#EFF4FF')
                         .borderRadius(12)
                       if (recipe.visibilityLabel) {
                         Text(recipe.visibilityLabel)
@@ -610,6 +610,7 @@ export struct RecipePanel {
                   .alignItems(HorizontalAlign.Start)
                   .backgroundColor($r('app.color.surface'))
                   .borderRadius($r('app.float.card_radius'))
+                  .border({ width: 1, color: '#E4E7EC' })
                   .onClick(() => {
                     this.openRecipe(recipe.id);
                   })

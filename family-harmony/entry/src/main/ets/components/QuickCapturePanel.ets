@@ -219,7 +219,7 @@ export struct QuickCapturePanel {
       Row() {
         Button('返回')
           .backgroundColor(Color.Transparent)
-          .fontColor($r('app.color.primary_dark'))
+          .fontColor($r('app.color.primary'))
           .onClick(() => {
             this.onClose();
           })
@@ -240,18 +240,18 @@ export struct QuickCapturePanel {
               Text(`本机有 ${this.draftCount} 条未上传草稿`)
                 .layoutWeight(1)
                 .fontSize(14)
-                .fontColor($r('app.color.primary_dark'))
+                .fontColor($r('app.color.primary'))
               Button('继续')
                 .height(36)
                 .backgroundColor($r('app.color.accent'))
-                .fontColor($r('app.color.text_primary'))
+                .fontColor($r('app.color.primary'))
                 .onClick(() => {
                   this.resumeLatestDraft();
                 })
             }
             .width('100%')
             .padding(12)
-            .backgroundColor('#FFF7E4')
+            .backgroundColor('#EFF4FF')
             .borderRadius(14)
           }
 
@@ -266,7 +266,7 @@ export struct QuickCapturePanel {
               Text('把这一刻留下来')
                 .fontSize(22)
                 .fontWeight(FontWeight.Bold)
-                .fontColor($r('app.color.primary_dark'))
+                .fontColor($r('app.color.primary'))
               Text('点击下方按钮直接打开系统相机')
                 .fontSize(15)
                 .fontColor($r('app.color.text_secondary'))
@@ -276,6 +276,7 @@ export struct QuickCapturePanel {
             .justifyContent(FlexAlign.Center)
             .backgroundColor($r('app.color.surface'))
             .borderRadius($r('app.float.card_radius'))
+            .border({ width: 1, color: '#E4E7EC' })
           }
 
           Button(this.capturedUri.length > 0 ? '重新拍摄' : '拍下此刻')
@@ -296,8 +297,8 @@ export struct QuickCapturePanel {
             .width('100%')
             .height(50)
             .type(ButtonType.Normal)
-            .backgroundColor(this.listening ? $r('app.color.accent') : '#E7EFE7')
-            .fontColor($r('app.color.primary_dark'))
+            .backgroundColor($r('app.color.accent'))
+            .fontColor($r('app.color.primary'))
             .onTouch((event: TouchEvent) => {
               if (event.type === TouchType.Down) {
                 this.startVoice();

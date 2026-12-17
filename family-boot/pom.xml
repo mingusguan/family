@@ -254,6 +254,11 @@
             <artifactId>aliyun-java-sdk-dysmsapi</artifactId>
             <version>${aliyun.java.sdk.dysmsapi.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.aliyun</groupId>
+            <artifactId>dypnsapi20170525</artifactId>
+            <version>2.0.0</version>
+        </dependency>
 
         <!-- 本地缓存 -->
         <dependency>

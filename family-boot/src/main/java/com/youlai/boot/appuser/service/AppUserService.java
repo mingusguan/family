@@ -23,6 +23,9 @@ public interface AppUserService extends IService<AppUser> {
 
     AppUser findOrCreateByMobile(String mobile);
 
+    /** 手机号验证码首次登录时创建独立 APP 用户。 */
+    AppUser findOrCreateBySmsMobile(String mobile);
+
     AppUser createWechatUser();
 
     UserAuthInfo getAuthInfoByMobile(String mobile);

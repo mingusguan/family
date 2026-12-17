@@ -52,14 +52,24 @@ public class AppUserServiceImpl extends ServiceImpl<AppUserMapper, AppUser> impl
     @Override
     @Transactional(rollbackFor = Exception.class)
     public AppUser findOrCreateByMobile(String mobile) {
+        return findOrCreateByMobile(mobile, "微信用户");
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public AppUser findOrCreateBySmsMobile(String mobile) {
+        return findOrCreateByMobile(mobile, "同檐用户");
+    }
+
+    private AppUser findOrCreateByMobile(String mobile, String defaultNickname) {
         AppUser user = getOne(new LambdaQueryWrapper<AppUser>().eq(AppUser::getMobile, mobile));
         if (user != null) {
             return user;
         }
 
-        AppUser newUser = AppUser.createByMobile(mobile);
+        AppUser newUser = AppUser.createByMobile(mobile, defaultNickname);
         save(newUser);
-        log.info("微信小程序登录：创建 APP 用户，mobile={}, userId={}", mobile, newUser.getId());
+        log.info("手机号登录首次创建 APP 用户，userId={}", newUser.getId());
         return newUser;
     }
 

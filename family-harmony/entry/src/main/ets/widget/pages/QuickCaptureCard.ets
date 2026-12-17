@@ -10,22 +10,21 @@ struct QuickCaptureCard {
       }
     }) {
       Column({ space: 10 }) {
-        Text('＋')
-          .fontSize(42)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#34543A')
+        Image($r('app.media.icon_camera'))
+          .width(38)
+          .height(38)
         Text('拍下此刻')
           .fontSize(20)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#253128')
+          .fontColor('#172033')
         Text('照片 · 文字 · 语音')
           .fontSize(14)
-          .fontColor('#667168')
+          .fontColor('#667085')
       }
       .width('100%')
       .height('100%')
       .justifyContent(FlexAlign.Center)
-      .backgroundColor('#F5EFE4')
+      .backgroundColor('#EEF4FF')
     }
   }
 }

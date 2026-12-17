@@ -21,6 +21,27 @@ export interface LoginResult {
   expiresIn: number;
 }
 
+export interface SmsCodeRequest {
+  phone: string;
+}
+
+export interface SmsChallenge {
+  challengeId: string;
+  expiresInSeconds: number;
+}
+
+export interface SmsLoginRequest {
+  phone: string;
+  code: string;
+  challengeId: string;
+}
+
+export interface RegisterRequest {
+  username: string;
+  nickname: string;
+  password: string;
+}
+
 export interface Family {
   id: number;
   name: string;
