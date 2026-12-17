@@ -1,0 +1,36 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "同檐时光"
+    },
+    {
+      "name": "module_desc",
+      "value": "家庭随手记和家庭食谱"
+    },
+    {
+      "name": "entry_ability_desc",
+      "value": "同檐时光主入口"
+    },
+    {
+      "name": "widget_label",
+      "value": "拍下此刻"
+    },
+    {
+      "name": "widget_desc",
+      "value": "一键打开相机记录宝宝的可爱瞬间"
+    },
+    {
+      "name": "widget_display_name",
+      "value": "拍下此刻"
+    },
+    {
+      "name": "camera_permission_reason",
+      "value": "用于快速拍摄家庭瞬间"
+    },
+    {
+      "name": "microphone_permission_reason",
+      "value": "用于把语音输入转换为可编辑文字"
+    }
+  ]
+}

@@ -35,9 +35,6 @@ export default defineUniPages({
         pagePath: "pages/album/index",
       },
       {
-        pagePath: "pages/menu/index",
-      },
-      {
         pagePath: "pages/plan/index",
       },
       {

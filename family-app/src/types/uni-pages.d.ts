@@ -10,8 +10,6 @@ type _LocationUrl =
   "/pages/album/index" |
   "/pages/album/publish" |
   "/pages/login/index" |
-  "/pages/menu/detail" |
-  "/pages/menu/index" |
   "/pages/mine/index" |
   "/pages/plan/index" |
   "/pages/webview/index" |
@@ -46,7 +44,7 @@ interface NavigateToOptions {
 interface RedirectToOptions extends NavigateToOptions {}
 
 interface SwitchTabOptions {
-  url: "/pages/index/index" | "/pages/album/index" | "/pages/menu/index" | "/pages/plan/index" | "/pages/mine/index"
+  url: "/pages/index/index" | "/pages/album/index" | "/pages/plan/index" | "/pages/mine/index"
 }
 
 type ReLaunchOptions = NavigateToOptions | SwitchTabOptions;

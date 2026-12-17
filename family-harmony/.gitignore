@@ -1,0 +1,8 @@
+/.hvigor/
+/oh_modules/
+/**/build/
+/**/.preview/
+/**/.cxx/
+/local.properties
+/.idea/
+*.hap

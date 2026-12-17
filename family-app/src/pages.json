@@ -83,19 +83,6 @@
       }
     },
     {
-      "path": "pages/menu/detail",
-      "type": "page"
-    },
-    {
-      "path": "pages/menu/index",
-      "type": "page",
-      "name": "menu",
-      "style": {
-        "navigationStyle": "custom"
-      },
-      "layout": "tabbar"
-    },
-    {
       "path": "pages/mine/index",
       "type": "page",
       "name": "mine",
@@ -326,9 +313,6 @@
       // #endif
       {
         "pagePath": "pages/album/index"
-      },
-      {
-        "pagePath": "pages/menu/index"
       },
       {
         "pagePath": "pages/plan/index"

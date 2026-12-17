@@ -71,9 +71,6 @@ public class SecurityConfig {
                             if (ArrayUtil.isNotEmpty(ignoreUrls)) {
                                 requestMatcherRegistry.requestMatchers(ignoreUrls).permitAll();
                             }
-                            requestMatcherRegistry.requestMatchers(HttpMethod.GET,
-                                    "/api/v1/app/recipes",
-                                    "/api/v1/app/recipes/*").permitAll();
                             // 其他所有请求需登录后访问
                             requestMatcherRegistry.anyRequest().authenticated();
                         }
