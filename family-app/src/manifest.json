@@ -1,7 +1,7 @@
 {
   "name": "family-app",
   "appid": "",
-  "description": "移动端跨端解决方案开发模板",
+  "description": "我们一起发现、收藏、整理和分享的家庭内容空间",
   "versionName": "1.0.0",
   "versionCode": "100",
   "transformPx": false,

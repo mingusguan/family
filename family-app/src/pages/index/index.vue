@@ -8,7 +8,7 @@
           <view>
             <text class="hero__title">{{ greeting }}，{{ displayName }}</text>
             <text class="hero__subtitle">
-              {{ isLogged ? "记录生活，也珍藏彼此的成长" : "把属于家人的每个瞬间留在这里" }}
+              {{ isLogged ? "一起发现，一起收藏，一起成长" : "把值得的，都放进我们" }}
             </text>
           </view>
           <image
@@ -39,12 +39,12 @@
           <view class="family-pill__icon"><wd-icon name="add" size="18" color="#fff" /></view>
           <view class="family-pill__body">
             <text class="family-pill__name">创建你的第一个家庭</text>
-            <text class="family-pill__meta">邀请家人，一起记录生活</text>
+          <text class="family-pill__meta">邀请家人，一起积累我们的内容</text>
           </view>
           <wd-icon name="arrow-right" size="15" color="#fff" />
         </view>
         <view v-else class="hero__login" @click="goLogin">
-          登录并创建家庭
+          登录并加入我们的家庭空间
           <wd-icon name="arrow-right" size="14" color="#fff" />
         </view>
       </view>
@@ -65,9 +65,28 @@
         </view>
       </view>
 
+      <view class="content-space-card">
+        <view class="content-space-card__head">
+          <view>
+            <text class="content-space-card__eyebrow">我们的共同内容库</text>
+            <text class="content-space-card__title">不只是记录，更是一家人共同收藏和成长的空间</text>
+          </view>
+        </view>
+        <text class="content-space-card__desc">
+          从宝宝的可爱瞬间和餐桌灵感，到育儿教育及值得看的视频内容，都可以由家人共同整理、分享。
+        </text>
+        <view class="content-space-card__tags">
+          <text>家庭瞬间</text>
+          <text>餐桌灵感</text>
+          <text>视频收藏</text>
+          <text>育儿教育</text>
+          <text>成长笔记</text>
+        </view>
+      </view>
+
       <view v-if="pageLoading && isLogged" class="loading-state">
-        <wd-loading color="#7668de" />
-        <text>正在整理家庭首页...</text>
+        <wd-loading color="#2563eb" />
+        <text>正在整理我们的内容空间...</text>
       </view>
 
       <template v-else-if="isLogged && currentFamily">
@@ -76,11 +95,11 @@
             <view>
               <text class="section-title">今天的家庭</text>
               <text class="section-desc">
-                {{ currentFamily.description || "一起记录家庭里的每一件小事" }}
+                {{ currentFamily.description || "一起收藏值得留下的内容，也一起成长" }}
               </text>
             </view>
             <view class="circle-arrow">
-              <wd-icon name="arrow-right" size="17" color="#7567dc" />
+              <wd-icon name="arrow-right" size="17" color="#2563eb" />
             </view>
           </view>
           <view class="stats">
@@ -156,7 +175,7 @@
             </view>
           </scroll-view>
           <view v-else class="empty-row" @click="goPublish">
-            <view class="empty-row__icon"><wd-icon name="camera" size="29" color="#806fda" /></view>
+            <view class="empty-row__icon"><wd-icon name="camera" size="29" color="#2563eb" /></view>
             <view>
               <text>还没有家庭回忆</text>
               <text>上传第一张照片，留下此刻</text>
@@ -236,7 +255,7 @@
             </view>
           </view>
           <view v-else class="activity-empty">
-            <wd-icon name="check" size="20" color="#7567dc" />
+            <wd-icon name="check" size="20" color="#2563eb" />
             <text>一切都好，暂时没有新动态</text>
           </view>
         </view>
@@ -280,7 +299,7 @@ import { Storage } from "@/utils/storage";
 
 definePage({
   name: "home",
-  style: { navigationStyle: "custom", backgroundColor: "#f6f3fa" },
+  style: { navigationStyle: "custom", backgroundColor: "#f8faff" },
   layout: "tabbar",
 });
 
@@ -320,29 +339,29 @@ const quickActions: Array<{
     key: "publish",
     label: "上传回忆",
     icon: "camera",
-    color: "#725ed7",
-    background: "linear-gradient(145deg,#eee9ff,#e2dbff)",
+    color: "#2563EB",
+    background: "linear-gradient(145deg,#eff4ff,#dbe8ff)",
   },
   {
     key: "album",
     label: "家庭相册",
     icon: "image",
-    color: "#d16e8d",
-    background: "linear-gradient(145deg,#fff0f4,#ffe2eb)",
+    color: "#0284C7",
+    background: "linear-gradient(145deg,#ecf8ff,#d9efff)",
   },
   {
     key: "plan",
     label: "家庭计划",
     icon: "calendar",
-    color: "#d68849",
+    color: "#D97706",
     background: "linear-gradient(145deg,#fff5e8,#ffe8cb)",
   },
   {
     key: "invite",
     label: "邀请家人",
     icon: "user-add",
-    color: "#428b80",
-    background: "linear-gradient(145deg,#e8f8f3,#d5f0e7)",
+    color: "#059669",
+    background: "linear-gradient(145deg,#ecfdf5,#d9f5e9)",
   },
 ];
 
@@ -393,7 +412,7 @@ const activityItems = computed<ActivityItem[]>(() => {
         : moment.covers[0]?.mediaType === "VIDEO"
           ? "play-circle"
           : "voice",
-    color: "#7567dc",
+    color: "#2563eb",
     title: `${moment.uploaderName || "家庭成员"}上传了${moment.assetCount}项回忆`,
     time: formatRelativeTime(moment.capturedAt || moment.createTime),
     moment,
@@ -690,14 +709,14 @@ async function processPendingFamilyInvite() {
   min-height: 100vh;
   padding-bottom: 150rpx;
   color: #403849;
-  background: #f6f3fa;
+  background: #f8faff;
 }
 .hero {
   position: relative;
   min-height: 440rpx;
   overflow: hidden;
   color: #fff;
-  background: linear-gradient(145deg, #6556d2, #986fd4 58%, #cf8eb4);
+  background: linear-gradient(145deg, #0b1220, #2563eb 58%, #5b7cfa);
 }
 .hero__cover,
 .hero__mask {
@@ -711,8 +730,8 @@ async function processPendingFamilyInvite() {
 }
 .hero__mask {
   background:
-    linear-gradient(180deg, rgb(39 28 77/25%), rgb(52 35 83/78%)),
-    linear-gradient(135deg, rgb(95 74 199/40%), rgb(210 125 160/30%));
+    linear-gradient(180deg, rgb(11 18 32/18%), rgb(11 18 32/70%)),
+    linear-gradient(135deg, rgb(37 99 235/35%), rgb(91 124 250/28%));
 }
 .hero__content {
   position: relative;
@@ -816,7 +835,51 @@ async function processPendingFamilyInvite() {
   padding: 24rpx 12rpx 22rpx;
   background: #fff;
   border-radius: 30rpx;
-  box-shadow: 0 16rpx 42rpx rgb(67 48 106/12%);
+  box-shadow: 0 16rpx 42rpx rgb(37 99 235/10%);
+}
+.content-space-card {
+  padding: 30rpx;
+  margin-top: 24rpx;
+  background: linear-gradient(145deg, #eff4ff, #f7fbff);
+  border: 1rpx solid #dbe7ff;
+  border-radius: 28rpx;
+}
+.content-space-card__eyebrow,
+.content-space-card__title,
+.content-space-card__desc {
+  display: block;
+}
+.content-space-card__eyebrow {
+  margin-bottom: 12rpx;
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #2563eb;
+}
+.content-space-card__title {
+  font-size: 31rpx;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #0b1220;
+}
+.content-space-card__desc {
+  margin-top: 16rpx;
+  font-size: 23rpx;
+  line-height: 1.65;
+  color: #667085;
+}
+.content-space-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 22rpx;
+}
+.content-space-card__tags text {
+  padding: 9rpx 16rpx;
+  font-size: 20rpx;
+  color: #2563eb;
+  background: #fff;
+  border: 1rpx solid #dbe7ff;
+  border-radius: 18rpx;
 }
 .quick-item {
   display: flex;
@@ -848,9 +911,9 @@ async function processPendingFamilyInvite() {
 .welcome-card {
   margin-top: 24rpx;
   background: #fff;
-  border: 1rpx solid rgb(117 103 220/8%);
+  border: 1rpx solid #e4e7ec;
   border-radius: 28rpx;
-  box-shadow: 0 10rpx 30rpx rgb(55 43 92/5%);
+  box-shadow: 0 10rpx 30rpx rgb(37 99 235/5%);
 }
 .family-overview {
   padding: 28rpx;
@@ -924,7 +987,7 @@ async function processPendingFamilyInvite() {
 .section-more {
   flex-shrink: 0;
   font-size: 21rpx;
-  color: #7567dc;
+  color: #2563eb;
 }
 .memory-scroll {
   width: 100%;
@@ -981,7 +1044,7 @@ async function processPendingFamilyInvite() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, #7567dc, #c27fae);
+  background: linear-gradient(145deg, #2563eb, #5b7cfa);
 }
 .memory__mask {
   background: linear-gradient(180deg, transparent 38%, rgb(29 22 43/82%));
@@ -1177,7 +1240,7 @@ async function processPendingFamilyInvite() {
   justify-content: center;
   width: 116rpx;
   height: 116rpx;
-  background: linear-gradient(145deg, #7567dc, #aa78d1);
+  background: linear-gradient(145deg, #2563eb, #5b7cfa);
   border-radius: 36rpx;
 }
 .welcome-card__title {

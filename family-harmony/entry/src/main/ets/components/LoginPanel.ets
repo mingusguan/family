@@ -182,8 +182,8 @@ export struct LoginPanel {
           Row({ space: 12 }) {
             Image($r('app.media.brand_symbol')).width(46).height(46)
             Column({ space: 2 }) {
-              Text('同檐时光').fontSize(21).fontWeight(FontWeight.Bold).fontColor('#172033')
-              Text('把家的日常认真留下来').fontSize(12).fontColor('#667085')
+              Text('我们').fontSize(22).fontWeight(FontWeight.Bold).fontColor('#172033')
+              Text('一起发现，一起收藏，一起成长').fontSize(12).fontColor('#667085')
             }
             .alignItems(HorizontalAlign.Start)
             Blank()
@@ -194,15 +194,15 @@ export struct LoginPanel {
           Column({ space: 14 }) {
             Row({ space: 8 }) {
               Row().width(24).height(2).backgroundColor('#2563EB')
-              Text('家庭记录，不必等到特别的日子').fontSize(13).fontWeight(FontWeight.Medium).fontColor('#2563EB')
+              Text('一家人共同的内容空间').fontSize(13).fontWeight(FontWeight.Medium).fontColor('#2563EB')
             }
-            Text('把可爱瞬间和\n家里的味道留下来。')
+            Text('把值得的，\n都放进我们。')
               .width('100%')
               .fontSize(31)
               .lineHeight(42)
               .fontWeight(FontWeight.Bold)
               .fontColor('#0B1220')
-            Text('随手拍下宝宝的此刻，也把想为家人做的那道菜，慢慢收进自己的食谱。')
+            Text('育儿教育、餐桌灵感、值得看的视频和宝宝的可爱瞬间，一家人共同收藏、整理、分享。')
               .width('100%')
               .fontSize(15)
               .lineHeight(24)

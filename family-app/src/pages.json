@@ -2,7 +2,7 @@
   "globalStyle": {
     "navigationBarBackgroundColor": "@navBgColor",
     "navigationBarTextStyle": "@navTxtStyle",
-    "navigationBarTitleText": "同檐时光",
+    "navigationBarTitleText": "我们",
     "backgroundColor": "@bgColor",
     "backgroundTextStyle": "@bgTxtStyle",
     "backgroundColorTop": "@bgColorTop",
@@ -30,7 +30,7 @@
       "name": "home",
       "style": {
         "navigationStyle": "custom",
-        "backgroundColor": "#f6f3fa"
+        "backgroundColor": "#f8faff"
       },
       "layout": "tabbar"
     },
@@ -120,7 +120,11 @@
     },
     {
       "path": "pages/mine/about/index",
-      "type": "page"
+      "type": "page",
+      "name": "about",
+      "style": {
+        "navigationBarTitleText": "关于我们"
+      }
     },
     {
       "path": "pages/mine/account/index",

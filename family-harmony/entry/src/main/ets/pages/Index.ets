@@ -33,13 +33,13 @@ struct Index {
       Column({ space: 18 }) {
         Row({ space: 12 }) {
           Image($r('app.media.brand_symbol')).width(44).height(44)
-          Text('同檐时光')
+          Text('我们')
             .fontSize(20)
             .fontWeight(FontWeight.Bold)
             .fontColor('#172033')
           Blank()
           Column({ space: 1 }) {
-            Text(this.currentTab === 'home' ? '家庭记录' : '')
+            Text(this.currentTab === 'home' ? '家庭共享内容空间' : '')
               .fontSize(12)
               .fontColor('#2563EB')
           }
@@ -50,15 +50,15 @@ struct Index {
         Column({ space: 14 }) {
           Row({ space: 8 }) {
             Row().width(24).height(2).backgroundColor('#2563EB')
-            Text('日常，就是最值得收藏的答案').fontSize(13).fontWeight(FontWeight.Medium).fontColor('#2563EB')
+            Text('一起发现，一起收藏，一起成长').fontSize(13).fontWeight(FontWeight.Medium).fontColor('#2563EB')
           }
-          Text('把宝宝的可爱瞬间，\n和家里的味道留下来。')
+          Text('把值得的，\n都放进我们。')
             .width('100%')
             .fontSize(31)
             .lineHeight(42)
             .fontWeight(FontWeight.Bold)
             .fontColor('#0B1220')
-          Text('不必等到生日或节日。一张照片、一句童言、一道想做的菜，都可以成为家庭共同的记忆。')
+          Text('育儿教育、餐桌灵感、值得看的视频和宝宝的可爱瞬间，一家人共同收藏、整理、分享。')
             .width('100%')
             .fontSize(15)
             .lineHeight(24)
@@ -87,7 +87,7 @@ struct Index {
                 this.currentTab = 'recipes';
               })
           }.width('100%')
-          Text('照片 · 文字 · 语音 · 家庭共享')
+          Text('瞬间 · 餐桌 · 育儿教育 · 视频灵感')
             .width('100%')
             .fontSize(12)
             .fontColor('#98A2B3')
@@ -101,15 +101,19 @@ struct Index {
 
         Column({ space: 12 }) {
           Row() {
-            Text('随手记').fontSize(14).fontWeight(FontWeight.Medium).fontColor('#2563EB')
+            Text('我们的共同内容库').fontSize(14).fontWeight(FontWeight.Medium).fontColor('#2563EB')
             Blank()
-            Text('今天').fontSize(13).fontColor('#667085')
+            Text('持续丰富').fontSize(13).fontColor('#667085')
           }.width('100%')
-          Text('遇到可爱瞬间，不用先打开一堆菜单。').fontSize(21).lineHeight(29).fontWeight(FontWeight.Bold).fontColor('#0B1220')
+          Text('不只是记录，更是一家人共同筛选和积累的内容。').fontSize(21).lineHeight(29).fontWeight(FontWeight.Bold).fontColor('#0B1220')
           Row({ space: 8 }) {
-            Text('快速拍照').fontSize(12).fontColor('#2563EB')
+            Text('瞬间').fontSize(12).fontColor('#2563EB')
               .padding({ left: 10, right: 10, top: 5, bottom: 5 }).backgroundColor(Color.White).borderRadius(12)
-            Text('语音转文字').fontSize(12).fontColor('#667085')
+            Text('食谱').fontSize(12).fontColor('#2563EB')
+              .padding({ left: 10, right: 10, top: 5, bottom: 5 }).backgroundColor(Color.White).borderRadius(12)
+            Text('育儿教育').fontSize(12).fontColor('#667085')
+              .padding({ left: 10, right: 10, top: 5, bottom: 5 }).backgroundColor(Color.White).borderRadius(12)
+            Text('视频灵感').fontSize(12).fontColor('#667085')
               .padding({ left: 10, right: 10, top: 5, bottom: 5 }).backgroundColor(Color.White).borderRadius(12)
           }.width('100%')
         }
@@ -123,7 +127,7 @@ struct Index {
         })
 
         Row() {
-          Text('今天想留下什么？').fontSize(25).fontWeight(FontWeight.Bold).fontColor('#0B1220')
+          Text('今天想往“我们”里放点什么？').fontSize(25).fontWeight(FontWeight.Bold).fontColor('#0B1220')
           Blank()
           Text('家庭空间  ↗').fontSize(14).fontColor('#667085')
         }.width('100%').margin({ top: 6 })
@@ -131,7 +135,7 @@ struct Index {
         Row({ space: 14 }) {
           Column({ space: 12 }) {
             Image($r('app.media.icon_camera')).width(40).height(40)
-            Text('拍下此刻').fontSize(22).fontWeight(FontWeight.Bold).fontColor('#0B1220')
+            Text('宝宝瞬间').fontSize(22).fontWeight(FontWeight.Bold).fontColor('#0B1220')
             Text('照片、文字和语音\n都放进家庭相册').fontSize(14).lineHeight(21).fontColor('#667085')
           }
           .layoutWeight(1)
@@ -146,7 +150,7 @@ struct Index {
 
           Column({ space: 12 }) {
             Image($r('app.media.icon_book')).width(40).height(40)
-            Text('家庭食谱').fontSize(22).fontWeight(FontWeight.Bold).fontColor('#0B1220')
+            Text('餐桌灵感').fontSize(22).fontWeight(FontWeight.Bold).fontColor('#0B1220')
             Text('把想做的菜和\n来源一起收进来').fontSize(14).lineHeight(21).fontColor('#667085')
           }
           .layoutWeight(1)
@@ -229,16 +233,16 @@ struct Index {
               .padding({ left: 12, right: 12, top: 6, bottom: 6 }).backgroundColor('#EFF4FF').borderRadius(14)
           }.width('100%')
           Divider().color('#EEF0F3')
-          Text('记录家人的日常，也保存属于这个家的味道。').width('100%').fontSize(15).lineHeight(23).fontColor('#667085')
+          Text('一家人共同收藏、整理和分享值得留下的内容。').width('100%').fontSize(15).lineHeight(23).fontColor('#667085')
         }
         .width('100%').padding(20).backgroundColor(Color.White)
         .border({ width: 1, color: '#E4E7EC' }).borderRadius(22)
 
         Text('我的家庭').width('100%').fontSize(25).fontWeight(FontWeight.Bold).fontColor('#0B1220')
         Column() {
-          this.settingRow('家庭食谱', '家庭成员共同维护的私藏菜谱', '›')
+          this.settingRow('餐桌灵感', '家庭成员共同维护的私藏菜谱', '›')
           Divider().color('#EEF0F3')
-          this.settingRow('随手记', '照片、文字与语音记录', '›')
+          this.settingRow('家庭瞬间', '照片、文字与语音记录', '›')
           Divider().color('#EEF0F3')
           this.settingRow('账号与隐私', '手机号、密码和本机数据', '›')
         }

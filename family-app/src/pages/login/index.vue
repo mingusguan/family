@@ -21,16 +21,16 @@
     <view class="login__body" :style="{ paddingTop: `${statusBarHeight + navBarHeight + 4}px` }">
       <!-- Logo -->
       <view class="login__brand">
-        <image class="login__logo" src="/static/images/tongyan-logo-flat.png" mode="aspectFit" />
-        <text class="login__brand-name">同檐时光</text>
+        <view class="login__logo"><text class="login__logo-text">我</text></view>
+        <text class="login__brand-name">我们</text>
       </view>
 
       <!-- 登录卡片 -->
       <view class="login__card">
         <!-- 标题 -->
         <view class="login__card-head">
-          <text class="login__card-title">欢迎登录</text>
-          <text class="login__card-subtitle">使用微信快捷登录</text>
+          <text class="login__card-title">把值得的，都放进我们</text>
+          <text class="login__card-subtitle">首次使用微信验证后自动创建账号</text>
         </view>
 
         <!-- #ifdef MP-WEIXIN -->
@@ -170,12 +170,7 @@ onShow(() => uni.setNavigationBarTitle({ title: "" }));
 
 <style lang="scss" scoped>
 .login {
-  background: linear-gradient(
-    135deg,
-    var(--color-bg-tertiary) 0%,
-    var(--color-bg) 50%,
-    var(--color-primary-light) 100%
-  );
+  background: linear-gradient(160deg, #f8faff 0%, #fff 54%, #eff4ff 100%);
 }
 
 .login__decoration {
@@ -284,9 +279,20 @@ onShow(() => uni.setNavigationBarTitle({ title: "" }));
 }
 
 .login__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 120rpx;
   height: 120rpx;
   margin-bottom: 20rpx;
+  color: #fff;
+  background: linear-gradient(145deg, #2563eb, #5b7cfa);
+  border-radius: 32rpx;
+}
+
+.login__logo-text {
+  font-size: 54rpx;
+  font-weight: 800;
 }
 
 .login__brand-name {

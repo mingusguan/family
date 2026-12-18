@@ -7,7 +7,7 @@ export default defineUniPages({
   globalStyle: {
     navigationBarBackgroundColor: "@navBgColor",
     navigationBarTextStyle: "@navTxtStyle",
-    navigationBarTitleText: "同檐时光",
+    navigationBarTitleText: "我们",
     backgroundColor: "@bgColor",
     backgroundTextStyle: "@bgTxtStyle",
     backgroundColorTop: "@bgColorTop",
