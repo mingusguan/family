@@ -251,7 +251,7 @@ export struct QuickCapturePanel {
             }
             .width('100%')
             .padding(12)
-            .backgroundColor('#EFF4FF')
+            .backgroundColor('#FFE8EE')
             .borderRadius(14)
           }
 
@@ -276,7 +276,7 @@ export struct QuickCapturePanel {
             .justifyContent(FlexAlign.Center)
             .backgroundColor($r('app.color.surface'))
             .borderRadius($r('app.float.card_radius'))
-            .border({ width: 1, color: '#E4E7EC' })
+            .border({ width: 2, color: '#FFE0C7' })
           }
 
           Button(this.capturedUri.length > 0 ? '重新拍摄' : '拍下此刻')

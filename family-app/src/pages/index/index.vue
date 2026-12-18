@@ -85,7 +85,7 @@
       </view>
 
       <view v-if="pageLoading && isLogged" class="loading-state">
-        <wd-loading color="#2563eb" />
+        <wd-loading color="#ff7a59" />
         <text>正在整理我们的内容空间...</text>
       </view>
 
@@ -99,7 +99,7 @@
               </text>
             </view>
             <view class="circle-arrow">
-              <wd-icon name="arrow-right" size="17" color="#2563eb" />
+              <wd-icon name="arrow-right" size="17" color="#ff7a59" />
             </view>
           </view>
           <view class="stats">
@@ -175,7 +175,7 @@
             </view>
           </scroll-view>
           <view v-else class="empty-row" @click="goPublish">
-            <view class="empty-row__icon"><wd-icon name="camera" size="29" color="#2563eb" /></view>
+            <view class="empty-row__icon"><wd-icon name="camera" size="29" color="#ff7a59" /></view>
             <view>
               <text>还没有家庭回忆</text>
               <text>上传第一张照片，留下此刻</text>
@@ -255,7 +255,7 @@
             </view>
           </view>
           <view v-else class="activity-empty">
-            <wd-icon name="check" size="20" color="#2563eb" />
+            <wd-icon name="check" size="20" color="#ff7a59" />
             <text>一切都好，暂时没有新动态</text>
           </view>
         </view>
@@ -299,7 +299,7 @@ import { Storage } from "@/utils/storage";
 
 definePage({
   name: "home",
-  style: { navigationStyle: "custom", backgroundColor: "#f8faff" },
+  style: { navigationStyle: "custom", backgroundColor: "#fff9f0" },
   layout: "tabbar",
 });
 
@@ -339,8 +339,8 @@ const quickActions: Array<{
     key: "publish",
     label: "上传回忆",
     icon: "camera",
-    color: "#2563EB",
-    background: "linear-gradient(145deg,#eff4ff,#dbe8ff)",
+    color: "#FF7A59",
+    background: "linear-gradient(145deg,#ffe8dc,#ffd8c7)",
   },
   {
     key: "album",
@@ -412,7 +412,7 @@ const activityItems = computed<ActivityItem[]>(() => {
         : moment.covers[0]?.mediaType === "VIDEO"
           ? "play-circle"
           : "voice",
-    color: "#2563eb",
+    color: "#ff7a59",
     title: `${moment.uploaderName || "家庭成员"}上传了${moment.assetCount}项回忆`,
     time: formatRelativeTime(moment.capturedAt || moment.createTime),
     moment,
@@ -709,14 +709,14 @@ async function processPendingFamilyInvite() {
   min-height: 100vh;
   padding-bottom: 150rpx;
   color: #403849;
-  background: #f8faff;
+  background: #fff9f0;
 }
 .hero {
   position: relative;
   min-height: 440rpx;
   overflow: hidden;
   color: #fff;
-  background: linear-gradient(145deg, #0b1220, #2563eb 58%, #5b7cfa);
+  background: linear-gradient(145deg, #ff7a6b, #ffad62 58%, #ffdf87);
 }
 .hero__cover,
 .hero__mask {
@@ -840,8 +840,8 @@ async function processPendingFamilyInvite() {
 .content-space-card {
   padding: 30rpx;
   margin-top: 24rpx;
-  background: linear-gradient(145deg, #eff4ff, #f7fbff);
-  border: 1rpx solid #dbe7ff;
+  background: linear-gradient(145deg, #fff0e4, #fff8d9);
+  border: 2rpx solid #ffe0b2;
   border-radius: 28rpx;
 }
 .content-space-card__eyebrow,
@@ -853,19 +853,19 @@ async function processPendingFamilyInvite() {
   margin-bottom: 12rpx;
   font-size: 21rpx;
   font-weight: 700;
-  color: #2563eb;
+  color: #e85f45;
 }
 .content-space-card__title {
   font-size: 31rpx;
   font-weight: 800;
   line-height: 1.4;
-  color: #0b1220;
+  color: #4a3768;
 }
 .content-space-card__desc {
   margin-top: 16rpx;
   font-size: 23rpx;
   line-height: 1.65;
-  color: #667085;
+  color: #8a789f;
 }
 .content-space-card__tags {
   display: flex;
@@ -876,9 +876,9 @@ async function processPendingFamilyInvite() {
 .content-space-card__tags text {
   padding: 9rpx 16rpx;
   font-size: 20rpx;
-  color: #2563eb;
+  color: #e85f45;
   background: #fff;
-  border: 1rpx solid #dbe7ff;
+  border: 2rpx solid #ffd6b8;
   border-radius: 18rpx;
 }
 .quick-item {
@@ -911,7 +911,7 @@ async function processPendingFamilyInvite() {
 .welcome-card {
   margin-top: 24rpx;
   background: #fff;
-  border: 1rpx solid #e4e7ec;
+  border: 2rpx solid #f2dfd0;
   border-radius: 28rpx;
   box-shadow: 0 10rpx 30rpx rgb(37 99 235/5%);
 }
@@ -987,7 +987,7 @@ async function processPendingFamilyInvite() {
 .section-more {
   flex-shrink: 0;
   font-size: 21rpx;
-  color: #2563eb;
+  color: #ff7a59;
 }
 .memory-scroll {
   width: 100%;
@@ -1044,7 +1044,7 @@ async function processPendingFamilyInvite() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, #2563eb, #5b7cfa);
+  background: linear-gradient(145deg, #ff7a59, #ffb65c);
 }
 .memory__mask {
   background: linear-gradient(180deg, transparent 38%, rgb(29 22 43/82%));
@@ -1240,7 +1240,7 @@ async function processPendingFamilyInvite() {
   justify-content: center;
   width: 116rpx;
   height: 116rpx;
-  background: linear-gradient(145deg, #2563eb, #5b7cfa);
+  background: linear-gradient(145deg, #ff7a59, #ffb65c);
   border-radius: 36rpx;
 }
 .welcome-card__title {

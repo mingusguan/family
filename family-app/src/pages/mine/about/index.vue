@@ -41,14 +41,14 @@ const version = ref(import.meta.env.VITE_APP_VERSION || "1.0.0");
 <style lang="scss" scoped>
 .about-page {
   padding: 28rpx;
-  background: #f8faff;
+  background: #fff9f0;
 }
 
 .about-card {
   padding: 32rpx;
   margin-bottom: 24rpx;
   background: #fff;
-  border: 1rpx solid #e4e7ec;
+  border: 2rpx solid #f2dfd0;
   border-radius: 28rpx;
 }
 
@@ -69,7 +69,7 @@ const version = ref(import.meta.env.VITE_APP_VERSION || "1.0.0");
   font-size: 54rpx;
   font-weight: 800;
   color: #fff;
-  background: linear-gradient(145deg, #2563eb, #5b7cfa);
+  background: linear-gradient(145deg, #ff7a59, #ffb65c);
   border-radius: 32rpx;
 }
 
@@ -84,7 +84,7 @@ const version = ref(import.meta.env.VITE_APP_VERSION || "1.0.0");
 .about-name {
   font-size: 42rpx;
   font-weight: 800;
-  color: #0b1220;
+  color: #4a3768;
 }
 
 .about-version {
@@ -97,7 +97,7 @@ const version = ref(import.meta.env.VITE_APP_VERSION || "1.0.0");
   margin-top: 22rpx;
   font-size: 26rpx;
   font-weight: 600;
-  color: #2563eb;
+  color: #e85f45;
 }
 
 .about-section-title {
@@ -122,8 +122,8 @@ const version = ref(import.meta.env.VITE_APP_VERSION || "1.0.0");
 .about-tags text {
   padding: 12rpx 20rpx;
   font-size: 23rpx;
-  color: #2563eb;
-  background: #eff4ff;
+  color: #e85f45;
+  background: #fff0e4;
   border-radius: 20rpx;
 }
 </style>

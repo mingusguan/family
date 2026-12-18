@@ -30,7 +30,7 @@
       "name": "home",
       "style": {
         "navigationStyle": "custom",
-        "backgroundColor": "#f8faff"
+        "backgroundColor": "#fff9f0"
       },
       "layout": "tabbar"
     },

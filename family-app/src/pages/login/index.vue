@@ -170,7 +170,7 @@ onShow(() => uni.setNavigationBarTitle({ title: "" }));
 
 <style lang="scss" scoped>
 .login {
-  background: linear-gradient(160deg, #f8faff 0%, #fff 54%, #eff4ff 100%);
+  background: linear-gradient(155deg, #fff9f0 0%, #fff2e8 45%, #e9faf2 100%);
 }
 
 .login__decoration {
@@ -286,7 +286,7 @@ onShow(() => uni.setNavigationBarTitle({ title: "" }));
   height: 120rpx;
   margin-bottom: 20rpx;
   color: #fff;
-  background: linear-gradient(145deg, #2563eb, #5b7cfa);
+  background: linear-gradient(145deg, #ff7a59, #ffb65c);
   border-radius: 32rpx;
 }
 

@@ -387,7 +387,7 @@ export struct RecipePanel {
               .fontSize(13)
               .fontColor($r('app.color.primary'))
               .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-              .backgroundColor('#EFF4FF')
+              .backgroundColor('#FFE8EE')
               .borderRadius(14)
           }
           if (recipe.visibilityLabel) {
@@ -395,7 +395,7 @@ export struct RecipePanel {
               .fontSize(13)
               .fontColor($r('app.color.text_secondary'))
               .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-              .backgroundColor('#F2F4F7')
+              .backgroundColor('#F1E8F7')
               .borderRadius(14)
           }
         }
@@ -493,7 +493,7 @@ export struct RecipePanel {
           }
           .width('100%')
           .padding(16)
-          .backgroundColor('#EFF4FF')
+          .backgroundColor('#FFF1BF')
           .borderRadius($r('app.float.card_radius'))
         }
 
@@ -575,7 +575,7 @@ export struct RecipePanel {
                         .fontSize(13)
                         .fontColor($r('app.color.primary'))
                         .padding({ left: 9, right: 9, top: 4, bottom: 4 })
-                        .backgroundColor('#EFF4FF')
+                        .backgroundColor('#FFE8EE')
                         .borderRadius(12)
                       if (recipe.visibilityLabel) {
                         Text(recipe.visibilityLabel)
@@ -610,7 +610,7 @@ export struct RecipePanel {
                   .alignItems(HorizontalAlign.Start)
                   .backgroundColor($r('app.color.surface'))
                   .borderRadius($r('app.float.card_radius'))
-                  .border({ width: 1, color: '#E4E7EC' })
+                  .border({ width: 2, color: '#F2DFD0' })
                   .onClick(() => {
                     this.openRecipe(recipe.id);
                   })

@@ -158,8 +158,8 @@ export struct LoginPanel {
       .height(42)
       .fontSize(14)
       .fontWeight(this.mode === value ? FontWeight.Bold : FontWeight.Medium)
-      .fontColor(this.mode === value ? Color.White : '#2563EB')
-      .backgroundColor(this.mode === value ? '#2563EB' : Color.Transparent)
+      .fontColor(this.mode === value ? Color.White : '#FF7A59')
+      .backgroundColor(this.mode === value ? '#FF7A59' : Color.Transparent)
       .borderRadius(10)
       .onClick(() => {
         this.switchMode(value);
@@ -172,7 +172,7 @@ export struct LoginPanel {
       .width('100%')
       .fontSize(13)
       .fontWeight(FontWeight.Medium)
-      .fontColor('#48586A')
+      .fontColor('#6B588B')
   }
 
   build() {
@@ -182,8 +182,8 @@ export struct LoginPanel {
           Row({ space: 12 }) {
             Image($r('app.media.brand_symbol')).width(46).height(46)
             Column({ space: 2 }) {
-              Text('我们').fontSize(22).fontWeight(FontWeight.Bold).fontColor('#172033')
-              Text('一起发现，一起收藏，一起成长').fontSize(12).fontColor('#667085')
+              Text('我们').fontSize(24).fontWeight(FontWeight.Bold).fontColor('#4A3768')
+              Text('一起发现，一起收藏，一起成长').fontSize(12).fontColor('#8A789F')
             }
             .alignItems(HorizontalAlign.Start)
             Blank()
@@ -193,27 +193,27 @@ export struct LoginPanel {
 
           Column({ space: 14 }) {
             Row({ space: 8 }) {
-              Row().width(24).height(2).backgroundColor('#2563EB')
-              Text('一家人共同的内容空间').fontSize(13).fontWeight(FontWeight.Medium).fontColor('#2563EB')
+              Row().width(24).height(3).backgroundColor('#FF7A59')
+              Text('一家人共同的内容空间').fontSize(13).fontWeight(FontWeight.Medium).fontColor('#FF7A59')
             }
             Text('把值得的，\n都放进我们。')
               .width('100%')
               .fontSize(31)
               .lineHeight(42)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#0B1220')
+              .fontColor('#4A3768')
             Text('育儿教育、餐桌灵感、值得看的视频和宝宝的可爱瞬间，一家人共同收藏、整理、分享。')
               .width('100%')
               .fontSize(15)
               .lineHeight(24)
-              .fontColor('#667085')
+              .fontColor('#8A789F')
           }
           .width('100%')
           .padding(22)
           .alignItems(HorizontalAlign.Start)
-          .backgroundColor(Color.White)
-          .border({ width: 1, color: '#E4E7EC' })
-          .borderRadius(24)
+          .backgroundColor('#FFF3E2')
+          .border({ width: 2, color: '#FFD7B7' })
+          .borderRadius(30)
 
           Column({ space: 14 }) {
             Row({ space: 4 }) {
@@ -222,10 +222,10 @@ export struct LoginPanel {
             }
             .width('100%')
             .padding(4)
-            .backgroundColor('#EFF4FF')
-            .borderRadius(12)
+            .backgroundColor('#FFE9D4')
+            .borderRadius(20)
 
-            Text(this.hintMessage).width('100%').fontSize(13).lineHeight(20).fontColor('#667085')
+            Text(this.hintMessage).width('100%').fontSize(13).lineHeight(20).fontColor('#8A789F')
 
             if (this.mode === 'sms') {
               Column({ space: 6 }) {
@@ -236,8 +236,8 @@ export struct LoginPanel {
                   .height(48)
                   .fontSize(15)
                   .backgroundColor(Color.White)
-                  .border({ width: 1, color: '#E4E7EC' })
-                  .borderRadius(10)
+                  .border({ width: 2, color: '#F2DFD0' })
+                  .borderRadius(16)
                   .onChange((value: string) => {
                     this.phone = value;
                     this.errorMessage = '';
@@ -253,8 +253,8 @@ export struct LoginPanel {
                     .height(48)
                     .fontSize(15)
                     .backgroundColor(Color.White)
-                    .border({ width: 1, color: '#E4E7EC' })
-                    .borderRadius(10)
+                    .border({ width: 2, color: '#F2DFD0' })
+                    .borderRadius(16)
                     .onChange((value: string) => {
                       this.code = value;
                       this.errorMessage = '';
@@ -263,9 +263,9 @@ export struct LoginPanel {
                     this.countdown > 0 ? `${this.countdown} 秒后重发` : '获取验证码')
                     .height(48)
                     .fontSize(14)
-                    .fontColor('#2563EB')
-                    .backgroundColor('#EFF4FF')
-                    .borderRadius(12)
+                    .fontColor('#FF7A59')
+                    .backgroundColor('#FFF0DE')
+                    .borderRadius(16)
                     .enabled(!this.sendingCode && !this.submitting && this.countdown === 0)
                     .onClick(() => {
                       this.sendCode();
@@ -280,8 +280,8 @@ export struct LoginPanel {
                   .height(48)
                   .fontSize(15)
                   .backgroundColor(Color.White)
-                  .border({ width: 1, color: '#E4E7EC' })
-                  .borderRadius(10)
+                  .border({ width: 2, color: '#F2DFD0' })
+                  .borderRadius(16)
                   .onChange((value: string) => {
                     this.username = value;
                     this.errorMessage = '';
@@ -295,8 +295,8 @@ export struct LoginPanel {
                   .height(48)
                   .fontSize(15)
                   .backgroundColor(Color.White)
-                  .border({ width: 1, color: '#E4E7EC' })
-                  .borderRadius(10)
+                  .border({ width: 2, color: '#F2DFD0' })
+                  .borderRadius(16)
                   .onChange((value: string) => {
                     this.password = value;
                     this.errorMessage = '';
@@ -309,7 +309,7 @@ export struct LoginPanel {
                 .width('100%')
                 .fontSize(13)
                 .padding(10)
-                .fontColor('#BB2E2E')
+                .fontColor('#E45D72')
                 .backgroundColor('#FFF2F2')
                 .borderRadius(10)
             }
@@ -320,8 +320,8 @@ export struct LoginPanel {
               .fontSize(16)
               .fontWeight(FontWeight.Bold)
               .fontColor(Color.White)
-              .backgroundColor('#2563EB')
-              .borderRadius(12)
+              .backgroundColor('#FF7A59')
+              .borderRadius(18)
               .enabled(!this.submitting && !this.sendingCode)
               .onClick(() => {
                 if (this.mode === 'sms') {
@@ -335,14 +335,14 @@ export struct LoginPanel {
               .width('100%')
               .fontSize(12)
               .lineHeight(18)
-              .fontColor('#98A2B3')
+              .fontColor('#A391B4')
               .textAlign(TextAlign.Center)
           }
           .width('100%')
           .padding(18)
-          .backgroundColor('#F8FAFF')
-          .border({ width: 1, color: '#E4E7EC' })
-          .borderRadius(20)
+          .backgroundColor('#FFF7EE')
+          .border({ width: 2, color: '#FFE1C8' })
+          .borderRadius(28)
         }
         .width('100%')
         .padding({ left: 20, right: 20, bottom: 32 })
@@ -351,6 +351,6 @@ export struct LoginPanel {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(Color.White)
+    .backgroundColor('#FFF9F0')
   }
 }
