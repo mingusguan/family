@@ -36,12 +36,6 @@ export interface SmsLoginRequest {
   challengeId: string;
 }
 
-export interface RegisterRequest {
-  username: string;
-  nickname: string;
-  password: string;
-}
-
 export interface Family {
   id: number;
   name: string;

@@ -4,7 +4,6 @@ import { SessionStore } from '../service/SessionStore';
 import {
   LoginRequest,
   LoginResult,
-  RegisterRequest,
   SmsChallenge,
   SmsCodeRequest,
   SmsLoginRequest
@@ -18,13 +17,12 @@ export struct LoginPanel {
   @State private code: string = '';
   @State private challengeId: string = '';
   @State private username: string = '';
-  @State private nickname: string = '';
   @State private password: string = '';
   @State private submitting: boolean = false;
   @State private sendingCode: boolean = false;
   @State private countdown: number = 0;
   @State private errorMessage: string = '';
-  @State private hintMessage: string = '首次使用，验证手机号即可完成注册。';
+  @State private hintMessage: string = '未注册手机号验证后自动创建账号，已有账号直接登录。';
   private countdownTimer: number = -1;
 
   aboutToDisappear(): void {
@@ -40,8 +38,8 @@ export struct LoginPanel {
     }
     this.mode = mode;
     this.errorMessage = '';
-    this.hintMessage = mode === 'sms' ? '首次使用，验证手机号即可完成注册。' :
-      mode === 'password' ? '使用账号和密码登录。' : '创建账号后即可记录家庭瞬间和食谱。';
+    this.hintMessage = mode === 'sms' ? '未注册手机号验证后自动创建账号，已有账号直接登录。' :
+      '使用已设置的用户名和密码登录。';
   }
 
   private startCountdown(): void {
@@ -153,34 +151,6 @@ export struct LoginPanel {
     }
   }
 
-  private async register(): Promise<void> {
-    if (this.username.trim().length < 4 || this.nickname.trim().length < 2
-      || this.password.length < 6) {
-      this.errorMessage = '请填写 4 位以上账号、2 位以上昵称和至少 6 位密码';
-      return;
-    }
-    this.submitting = true;
-    this.errorMessage = '';
-    const request: RegisterRequest = {
-      username: this.username.trim(),
-      nickname: this.nickname.trim(),
-      password: this.password
-    };
-    try {
-      const result = await ApiClient.request<LoginResult>(
-        '/api/v1/auth/app/register',
-        http.RequestMethod.POST,
-        request,
-        false
-      );
-      this.saveLogin(result);
-    } catch (error) {
-      this.errorMessage = (error as Error).message || '注册失败，请稍后重试';
-    } finally {
-      this.submitting = false;
-    }
-  }
-
   @Builder
   private modeButton(label: string, value: string) {
     Button(label)
@@ -249,7 +219,6 @@ export struct LoginPanel {
             Row({ space: 4 }) {
               this.modeButton('短信登录', 'sms')
               this.modeButton('密码登录', 'password')
-              this.modeButton('注册', 'register')
             }
             .width('100%')
             .padding(4)
@@ -318,25 +287,9 @@ export struct LoginPanel {
                     this.errorMessage = '';
                   })
               }.width('100%')
-              if (this.mode === 'register') {
-                Column({ space: 6 }) {
-                  this.fieldLabel('昵称')
-                  TextInput({ placeholder: '家人怎么称呼你', text: this.nickname })
-                    .maxLength(20)
-                    .height(48)
-                    .fontSize(15)
-                    .backgroundColor(Color.White)
-                    .border({ width: 1, color: '#E4E7EC' })
-                    .borderRadius(10)
-                    .onChange((value: string) => {
-                      this.nickname = value;
-                      this.errorMessage = '';
-                    })
-                }.width('100%')
-              }
               Column({ space: 6 }) {
                 this.fieldLabel('密码')
-                TextInput({ placeholder: '至少 6 位密码', text: this.password })
+                TextInput({ placeholder: '请输入密码', text: this.password })
                   .type(InputType.Password)
                   .maxLength(32)
                   .height(48)
@@ -361,8 +314,7 @@ export struct LoginPanel {
                 .borderRadius(10)
             }
 
-            Button(this.submitting ? '请稍候…' :
-              this.mode === 'sms' ? '登录 / 注册' : this.mode === 'password' ? '登录' : '创建账号')
+            Button(this.submitting ? '请稍候…' : this.mode === 'sms' ? '登录 / 注册' : '登录')
               .width('100%')
               .height(50)
               .fontSize(16)
@@ -374,10 +326,8 @@ export struct LoginPanel {
               .onClick(() => {
                 if (this.mode === 'sms') {
                   this.smsLogin();
-                } else if (this.mode === 'password') {
-                  this.passwordLogin();
                 } else {
-                  this.register();
+                  this.passwordLogin();
                 }
               })
 
